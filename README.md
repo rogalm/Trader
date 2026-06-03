@@ -30,7 +30,7 @@ conan profile detect --force
 For debug build:
 ```bash
 conan install . \
-    --output-folder=build/Debug \
+    --output-folder=build \
     --build=missing \
     --settings=build_type=Debug
 ```
