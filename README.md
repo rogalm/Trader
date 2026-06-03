@@ -9,7 +9,7 @@ To build the project, you need to have the following installed:
 * Conan 2.x
 
 ImGui core is linked from Conan (`imgui::imgui`).
-ImGui GLFW/OpenGL3 backend sources are compiled from the same Conan package under `res/bindings`.
+ImGui GLFW/OpenGL3 backend sources are compiled locally from `external/imgui/backends`.
 
 
 In the IDE, the build directories are set to `build/Debug` for debug and `build/Release` for release.
@@ -73,3 +73,38 @@ cmake --build --preset conan-debug
 - Run `cmake --preset conan-debug`
 - Run `cmake --build --preset conan-debug`
 
+## Managing ImGui backends
+
+The ImGui GLFW and OpenGL3 backend sources are stored locally under `external/imgui/backends/`:
+
+```
+external/imgui/backends/
+├── imgui_impl_glfw.cpp
+├── imgui_impl_glfw.h
+├── imgui_impl_opengl3.cpp
+├── imgui_impl_opengl3.h
+└── imgui_impl_opengl3_loader.h
+```
+
+These files are compiled directly into the Trader executable and allow ImGui to work with GLFW windows and OpenGL3 rendering contexts.
+
+### Updating ImGui backends
+
+If you need to update the ImGui backends (e.g., when upgrading ImGui version):
+
+1. Download the latest ImGui source from [https://github.com/ocornut/imgui](https://github.com/ocornut/imgui)
+2. Copy the backend files from `imgui/backends/` to your local `external/imgui/backends/`:
+   ```bash
+   cp <imgui-repo>/backends/imgui_impl_glfw.* external/imgui/backends/
+   cp <imgui-repo>/backends/imgui_impl_opengl3.* external/imgui/backends/
+   ```
+3. Reconfigure and rebuild:
+   ```bash
+   cmake --preset conan-debug
+   cmake --build --preset conan-debug
+   ```
+
+### Why local backends?
+
+The Conan `imgui` package provides the core library but not the backend implementations.  
+By keeping backends locally, you maintain full control over which platform and rendering API implementations are compiled into your project.
