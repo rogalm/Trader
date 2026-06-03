@@ -11,4 +11,4 @@ class TraderRecipe(ConanFile):
         self.requires("imgui/1.92.8")
 
     def layout(self):
-        cmake_layout(self, build_folder="build")
+        cmake_layout(self, build_folder="")
