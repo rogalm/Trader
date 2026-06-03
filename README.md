@@ -43,3 +43,33 @@ cmake --preset conan-debug
 ```bash
 cmake --build --preset conan-debug
 ```
+
+## Cleanup and regenerate
+If you want to start from a clean state, remove the generated files and folders:
+
+```bash
+rm -rf build
+rm -f CMakeUserPresets.json
+```
+
+Then regenerate the Conan files and reconfigure CMake:
+
+```bash
+conan install . \
+    --output-folder=build \
+    --build=missing \
+    --settings=build_type=Debug
+```
+
+```bash
+cmake --preset conan-debug
+cmake --build --preset conan-debug
+```
+
+### Cleanup checklist
+- Remove `build/`
+- Remove `CMakeUserPresets.json`
+- Run `conan install . --output-folder=build --build=missing --settings=build_type=Debug`
+- Run `cmake --preset conan-debug`
+- Run `cmake --build --preset conan-debug`
+
