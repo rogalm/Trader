@@ -2,6 +2,13 @@ set(TRADER_CORE_TARGET "${TRADER_TARGET}_core")
 
 add_library(${TRADER_CORE_TARGET}
         src/core/Log.cpp
+        src/storage/Database.cpp
+        src/storage/Migration.cpp
+        src/storage/TransactionRepository.cpp
+        src/storage/HttpTransactionRepository.cpp
+        src/storage/GrpcTransactionRepository.cpp
+        src/storage/LocalStorageBackend.cpp
+        src/storage/RemoteStorageBackend.cpp
 )
 
 target_include_directories(${TRADER_CORE_TARGET} PUBLIC
@@ -10,6 +17,7 @@ target_include_directories(${TRADER_CORE_TARGET} PUBLIC
 
 target_link_libraries(${TRADER_CORE_TARGET} PUBLIC
         spdlog::spdlog
+        SQLite::SQLite3
 )
 
 add_executable(${TRADER_TARGET}
@@ -39,9 +47,13 @@ if(APPLE)
 endif()
 
 # Log directory (relative to project root; created at runtime if missing).
-set(TRADER_LOG_DIR "${PROJECT_SOURCE_DIR}/log")
+set(TRADER_LOG_DIR        "${PROJECT_SOURCE_DIR}/log")
+set(TRADER_DATA_DIR       "${PROJECT_SOURCE_DIR}/data")
+set(TRADER_MIGRATIONS_DIR "${PROJECT_SOURCE_DIR}/db/migrations")
 target_compile_definitions(${TRADER_TARGET} PRIVATE
         TRADER_LOG_DIR="${TRADER_LOG_DIR}"
+        TRADER_DATA_DIR="${TRADER_DATA_DIR}"
+        TRADER_MIGRATIONS_DIR="${TRADER_MIGRATIONS_DIR}"
         SPDLOG_ACTIVE_LEVEL=SPDLOG_LEVEL_TRACE
 )
 

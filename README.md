@@ -67,6 +67,34 @@ Run a specific test group directly from the test binary:
 ./build/Debug/Trader/Trader_tests [core]
 ```
 
+## Local persistent storage (first step)
+
+The app now initializes a local SQLite database at startup:
+
+- DB file: `data/trader.db`
+- Migration metadata table: `schema_migrations`
+- Domain table (first example): `transactions`
+
+Migrations are versioned and applied automatically in order by `MigrationRunner`.
+This keeps schema updates deterministic and easy to review in source control.
+
+### Backup
+
+For local backup, copy the SQLite file:
+
+```bash
+cp data/trader.db data/trader.db.bak
+```
+
+### Path to central storage later
+
+The code keeps DB access behind a storage layer (`trader::storage`).
+To move to central storage later, keep the domain/service layer stable and replace the storage adapter:
+
+1. Add a backend service (REST/gRPC)
+2. Use PostgreSQL (or similar) behind that service
+3. Reuse the same migration concept server-side
+
 ## Cleanup and regenerate
 If you want to start from a clean state, remove the generated files and folders:
 
