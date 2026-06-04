@@ -9,6 +9,7 @@ class TraderRecipe(ConanFile):
     def requirements(self):
         self.requires("glfw/3.4")
         self.requires("imgui/1.92.8")
+        self.requires("spdlog/1.17.0")
 
     def layout(self):
         cmake_layout(self, build_folder="")
