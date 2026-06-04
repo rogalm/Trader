@@ -44,6 +44,29 @@ cmake --preset conan-debug
 cmake --build --preset conan-debug
 ```
 
+## Testing (Catch2 v3)
+
+The project uses Catch2 for unit and business-case style tests.
+
+Run tests via CTest:
+
+```bash
+ctest --preset conan-debug --output-on-failure
+```
+
+If your local machine has preset conflicts, you can run CTest directly from the build folder:
+
+```bash
+ctest --test-dir build/catch2-debug --output-on-failure
+```
+
+Run a specific test group directly from the test binary:
+
+```bash
+./build/Debug/Trader/Trader_tests [unit]
+./build/Debug/Trader/Trader_tests [core]
+```
+
 ## Cleanup and regenerate
 If you want to start from a clean state, remove the generated files and folders:
 

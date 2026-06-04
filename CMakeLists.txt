@@ -10,6 +10,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # Optionen
 # --------------------------------------------------
 option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
+include(CTest)
 
 # --------------------------------------------------
 # GLFW
@@ -31,6 +32,10 @@ set(TRADER_TARGET "Trader")
 set(TRADER_PATH "${PROJECT_SOURCE_DIR}/${TRADER_TARGET}")
 
 add_subdirectory(${TRADER_PATH})
+
+if(BUILD_TESTING)
+	add_subdirectory(${TRADER_PATH}/tests)
+endif()
 
 
 # --------------------------------------------------
