@@ -23,6 +23,7 @@ target_link_libraries(${TRADER_CORE_TARGET} PUBLIC
 add_executable(${TRADER_TARGET}
         src/main.cpp
         src/ui/Window.cpp
+        src/ui/TradingDiary.cpp
 )
 
 # ImGui-Core kommt aus Conan.

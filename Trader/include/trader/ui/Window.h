@@ -1,9 +1,8 @@
 #pragma once
 
-#include "trader/storage/Transaction.h"
+#include "trader/ui/TradingDiary.h"
 
-#include <array>
-#include <vector>
+#include <memory>
 
 // Forward-declare GLFWwindow to avoid pulling in GLFW headers in consumers.
 struct GLFWwindow;
@@ -37,21 +36,12 @@ private:
     void buildMainLayout();
     void buildLeftPanel();
     void buildRightPanel();
-    void buildInputForm();
-    void buildTransactionTable();
-    void refreshTransactions();
 
     trader::storage::IStorageBackend&         m_backend;
-    std::vector<trader::storage::Transaction> m_transactions;
+    std::unique_ptr<TradingDiary>             m_tradingDiary;
 
     GLFWwindow* m_window{nullptr};
     float       m_clearColor[4]{0.1f, 0.1f, 0.12f, 1.0f};
-
-    std::array<char, 16> m_dateInput{"2026-06-04"};
-    std::array<char, 16> m_symbolInput{""};
-    float                m_amountInput{0.0f};
-    int                  m_typeIndex{0};          // 0 = BUY, 1 = SELL
-    std::array<char, 8>  m_currencyInput{"USD"};
 };
 
 } // namespace trader::ui
