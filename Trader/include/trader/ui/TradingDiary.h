@@ -27,6 +27,8 @@ public:
     const std::vector<trader::storage::Transaction>& getTransactions() const;
 
 private:
+    void buildStocksTab();
+    void buildOptionsTab();
     void buildInputForm();
     void buildTransactionTable();
 

@@ -28,11 +28,33 @@ const std::vector<trader::storage::Transaction>& TradingDiary::getTransactions()
 void TradingDiary::buildPanel()
 {
     ImGui::BeginChild("RightPanel", ImVec2(0.0f, 0.0f), false);
+
+    if (ImGui::BeginTabBar("TradingDiaryTabs")) {
+        if (ImGui::BeginTabItem("Stocks")) {
+            buildStocksTab();
+            ImGui::EndTabItem();
+        }
+        if (ImGui::BeginTabItem("Options")) {
+            buildOptionsTab();
+            ImGui::EndTabItem();
+        }
+        ImGui::EndTabBar();
+    }
+
+    ImGui::EndChild();
+}
+
+void TradingDiary::buildStocksTab()
+{
     buildInputForm();
     ImGui::Spacing();
     ImGui::Separator();
     buildTransactionTable();
-    ImGui::EndChild();
+}
+
+void TradingDiary::buildOptionsTab()
+{
+    ImGui::TextDisabled("Options trading coming soon...");
 }
 
 void TradingDiary::buildInputForm()
