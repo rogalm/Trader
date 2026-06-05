@@ -39,6 +39,8 @@ enum class TextId {
     Total,
     BuyCount,
     SellCount,
+    TradingDiary,
+    RiskManager,
 
     // Toolbar
     ToolbarBackground,
@@ -116,6 +118,8 @@ inline const char* tr(Language language, TextId id)
         case TextId::Total:               return "Total:";
         case TextId::BuyCount:            return "BUY:";
         case TextId::SellCount:           return "SELL:";
+        case TextId::TradingDiary:        return "Trading Diary";
+        case TextId::RiskManager:         return "Risk Manager";
         case TextId::ToolbarBackground:   return "Background";
         case TextId::TradingDiaryTabStocks:return "Stocks";
         case TextId::TradingDiaryTabOptions:return "Options";
@@ -174,6 +178,8 @@ inline const char* tr(Language language, TextId id)
         case TextId::Total:               return "Gesamt:";
         case TextId::BuyCount:            return "KAUF:";
         case TextId::SellCount:           return "VERKAUF:";
+        case TextId::TradingDiary:        return "Trading Diary";
+        case TextId::RiskManager:         return "Risikomanager";
         case TextId::ToolbarBackground:   return "Hintergrund";
         case TextId::TradingDiaryTabStocks:return "Aktien";
         case TextId::TradingDiaryTabOptions:return "Optionen";

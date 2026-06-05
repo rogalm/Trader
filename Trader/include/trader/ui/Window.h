@@ -33,17 +33,24 @@ public:
     void run();
 
 private:
+    enum class ActivePanel {
+        TradingDiary,
+        RiskManager,
+    };
+
     void buildUi();
     void buildMenuBar();
     void buildToolbar();
     void buildMainLayout();
     void buildLeftPanel();
     void buildRightPanel();
+    void buildRiskManagerPanel();
 
     std::unique_ptr<I18n>                     m_i18n;
     std::unique_ptr<TradingDiary>             m_tradingDiary;
     AppSettings                               m_appSettings;
     std::unique_ptr<OptionsWindow>            m_optionsWindow;
+    ActivePanel                               m_activePanel{ActivePanel::TradingDiary};
 
     GLFWwindow* m_window{nullptr};
 };

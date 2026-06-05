@@ -184,10 +184,15 @@ void Window::buildLeftPanel()
 
     ImGui::TextUnformatted(tr(m_appSettings.language, TextId::Navigation));
     ImGui::Separator();
-    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Dashboard));
-    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Transactions));
-    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Reports));
-    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Settings));
+    const bool tradingDiarySelected = m_activePanel == ActivePanel::TradingDiary;
+    if (ImGui::Selectable(tr(m_appSettings.language, TextId::TradingDiary), tradingDiarySelected)) {
+        m_activePanel = ActivePanel::TradingDiary;
+    }
+
+    const bool riskManagerSelected = m_activePanel == ActivePanel::RiskManager;
+    if (ImGui::Selectable(tr(m_appSettings.language, TextId::RiskManager), riskManagerSelected)) {
+        m_activePanel = ActivePanel::RiskManager;
+    }
 
     ImGui::Spacing();
     ImGui::Separator();
@@ -211,7 +216,28 @@ void Window::buildLeftPanel()
 
 void Window::buildRightPanel()
 {
-    m_tradingDiary->buildPanel();
+    ImGui::BeginChild("ContentPanel", ImVec2(0.0f, 0.0f), false);
+
+    switch (m_activePanel) {
+    case ActivePanel::TradingDiary:
+        ImGui::TextUnformatted(tr(m_appSettings.language, TextId::TradingDiary));
+        ImGui::Separator();
+        m_tradingDiary->buildPanel();
+        break;
+    case ActivePanel::RiskManager:
+        buildRiskManagerPanel();
+        break;
+    }
+
+    ImGui::EndChild();
+}
+
+void Window::buildRiskManagerPanel()
+{
+    ImGui::TextUnformatted(tr(m_appSettings.language, TextId::RiskManager));
+    ImGui::Separator();
+    ImGui::BeginChild("RiskManagerPanel", ImVec2(0.0f, 0.0f), false);
+    ImGui::EndChild();
 }
 
 } // namespace trader::ui
