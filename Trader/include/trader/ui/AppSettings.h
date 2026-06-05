@@ -1,5 +1,7 @@
 #pragma once
 
+#include "trader/ui/Localization.h"
+
 #include <array>
 
 namespace trader::ui {
@@ -11,6 +13,8 @@ struct AppSettings {
 public:
     // Constructor initializes with default values
     AppSettings() = default;
+
+    Language language{Language::English};
 
     // View Options - Color Settings
     std::array<float, 4> backgroundColor{0.1f, 0.1f, 0.12f, 1.0f};

@@ -4,13 +4,15 @@
 
 namespace trader::ui {
 
+class I18n;
+
 /**
  * Options window with tree-view navigation and settings panels.
  * Displays various application settings organized by category.
  */
 class OptionsWindow {
 public:
-    OptionsWindow(AppSettings& appSettings);
+    OptionsWindow(AppSettings& appSettings, I18n& i18n);
     ~OptionsWindow();
 
     OptionsWindow(const OptionsWindow&)            = delete;
@@ -45,10 +47,12 @@ private:
 
     // Settings Panels
     void buildViewOptionsPanel();
+    void buildLanguagePanel();
 
     AppSettings& m_appSettings;
+    I18n&        m_i18n;
     bool         m_isOpen{false};
-    int          m_selectedCategory{0};  // 0 = View Options (first category)
+    int          m_selectedCategory{0};  // 0 = View Options, 1 = Language
 };
 
 } // namespace trader::ui

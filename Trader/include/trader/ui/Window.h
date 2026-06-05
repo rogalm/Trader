@@ -1,6 +1,7 @@
 #pragma once
 
 #include "trader/ui/AppSettings.h"
+#include "trader/ui/I18n.h"
 #include "trader/ui/OptionsWindow.h"
 #include "trader/ui/TradingDiary.h"
 
@@ -39,7 +40,7 @@ private:
     void buildLeftPanel();
     void buildRightPanel();
 
-    trader::storage::IStorageBackend&         m_backend;
+    std::unique_ptr<I18n>                     m_i18n;
     std::unique_ptr<TradingDiary>             m_tradingDiary;
     AppSettings                               m_appSettings;
     std::unique_ptr<OptionsWindow>            m_optionsWindow;

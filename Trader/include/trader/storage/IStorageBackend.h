@@ -3,6 +3,7 @@
 namespace trader::storage {
 
 class ITransactionRepository;
+class IAppSettingsRepository;
 
 /**
  * Facade that groups all repositories under a single backend handle.
@@ -19,10 +20,10 @@ public:
     virtual ~IStorageBackend() = default;
 
     virtual ITransactionRepository& transactions() = 0;
+    virtual IAppSettingsRepository& appSettings() = 0;
 
     // Future repositories can be added here without touching existing code:
     // virtual IPortfolioRepository&   portfolios() = 0;
-    // virtual ISettingsRepository&    settings()   = 0;
 };
 
 } // namespace trader::storage

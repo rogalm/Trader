@@ -9,6 +9,8 @@ add_library(${TRADER_CORE_TARGET}
         src/storage/GrpcTransactionRepository.cpp
         src/storage/LocalStorageBackend.cpp
         src/storage/RemoteStorageBackend.cpp
+        src/storage/AppSettingsRepository.cpp
+        src/storage/MemoryAppSettingsRepository.cpp
 )
 
 target_include_directories(${TRADER_CORE_TARGET} PUBLIC
@@ -25,6 +27,7 @@ add_executable(${TRADER_TARGET}
         src/ui/Window.cpp
         src/ui/TradingDiary.cpp
         src/ui/OptionsWindow.cpp
+        src/ui/I18n.cpp
 )
 
 # ImGui-Core kommt aus Conan.

@@ -11,5 +11,10 @@ ITransactionRepository& RemoteStorageBackend::transactions()
     return *m_txRepo;
 }
 
+IAppSettingsRepository& RemoteStorageBackend::appSettings()
+{
+    return m_settingsRepo;
+}
+
 } // namespace trader::storage
 

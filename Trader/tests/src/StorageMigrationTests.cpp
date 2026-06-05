@@ -27,13 +27,14 @@ TEST_CASE("MigrationRunner applies all local schema migrations", "[unit][storage
     REQUIRE_NOTHROW(trader::storage::MigrationRunner::migrate(database, TRADER_MIGRATIONS_DIR));
     REQUIRE(database.tableExists("schema_migrations"));
     REQUIRE(database.tableExists("transactions"));
+    REQUIRE(database.tableExists("app_settings"));
 
     const auto appliedCount = database.queryInt64("SELECT COUNT(*) FROM schema_migrations;");
-    REQUIRE(appliedCount == 3);
+    REQUIRE(appliedCount == 4);
 
     // Idempotency: running again must be a no-op
     REQUIRE_NOTHROW(trader::storage::MigrationRunner::migrate(database, TRADER_MIGRATIONS_DIR));
-    REQUIRE(database.queryInt64("SELECT COUNT(*) FROM schema_migrations;") == 3);
+    REQUIRE(database.queryInt64("SELECT COUNT(*) FROM schema_migrations;") == 4);
 
     // V002 columns
     REQUIRE(database.queryInt64(
@@ -44,6 +45,11 @@ TEST_CASE("MigrationRunner applies all local schema migrations", "[unit][storage
         "SELECT COUNT(*) FROM pragma_table_info('transactions') WHERE name='transaction_type';") == 1);
     REQUIRE(database.queryInt64(
         "SELECT COUNT(*) FROM pragma_table_info('transactions') WHERE name='currency';") == 1);
+
+    // V004 - app_settings table exists with default language
+    const auto defaultLanguage = database.queryInt64(
+        "SELECT COUNT(*) FROM app_settings WHERE key='language' AND value='English';");
+    REQUIRE(defaultLanguage == 1);
 
     std::filesystem::remove_all(tempDir);
 }

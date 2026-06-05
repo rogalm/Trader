@@ -1,6 +1,7 @@
 #pragma once
 
 #include "trader/storage/Transaction.h"
+#include "trader/ui/AppSettings.h"
 
 #include <array>
 #include <vector>
@@ -14,7 +15,7 @@ namespace trader::ui {
  */
 class TradingDiary {
 public:
-    TradingDiary(trader::storage::IStorageBackend& backend);
+    TradingDiary(trader::storage::IStorageBackend& backend, AppSettings& appSettings);
     ~TradingDiary();
 
     TradingDiary(const TradingDiary&)            = delete;
@@ -33,6 +34,7 @@ private:
     void buildTransactionTable();
 
     trader::storage::IStorageBackend&         m_backend;
+    AppSettings&                              m_appSettings;
     std::vector<trader::storage::Transaction> m_transactions;
 
     std::array<char, 16> m_dateInput{"2026-06-04"};

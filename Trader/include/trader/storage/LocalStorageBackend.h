@@ -1,5 +1,6 @@
 #pragma once
 
+#include "trader/storage/AppSettingsRepository.h"
 #include "trader/storage/Database.h"
 #include "trader/storage/IStorageBackend.h"
 #include "trader/storage/TransactionRepository.h"
@@ -20,10 +21,12 @@ public:
                         const std::filesystem::path& migrationsDir);
 
     ITransactionRepository& transactions() override;
+    IAppSettingsRepository& appSettings() override;
 
 private:
-    Database              m_db;      // must be declared before m_txRepo
-    TransactionRepository m_txRepo;
+    Database                m_db;      // must be declared before repositories
+    TransactionRepository   m_txRepo;
+    AppSettingsRepository   m_settingsRepo;
 };
 
 } // namespace trader::storage

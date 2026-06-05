@@ -1,6 +1,7 @@
 #include "trader/ui/Window.h"
 #include "trader/core/Log.h"
 #include "trader/storage/IStorageBackend.h"
+#include "trader/ui/Localization.h"
 
 #include <GLFW/glfw3.h>
 #include <imgui.h>
@@ -14,9 +15,14 @@ namespace trader::ui {
 
 Window::Window(int width, int height, const char* title,
                trader::storage::IStorageBackend& backend)
-    : m_backend(backend), m_tradingDiary(std::make_unique<TradingDiary>(backend)),
-      m_optionsWindow(std::make_unique<OptionsWindow>(m_appSettings))
+    : m_i18n(std::make_unique<I18n>(backend)),
+      m_tradingDiary(std::make_unique<TradingDiary>(backend, m_appSettings)),
+      m_optionsWindow(std::make_unique<OptionsWindow>(m_appSettings, *m_i18n))
 {
+    // Synchronize app settings with loaded language
+    m_appSettings.language = m_i18n->getLanguage();
+    TRADER_LOG_DEBUG("I18n initialized with language from database");
+
     if (!glfwInit()) {
         throw std::runtime_error("Failed to initialize GLFW");
     }
@@ -100,7 +106,7 @@ void Window::buildUi()
         ImGuiWindowFlags_NoNavFocus |
         ImGuiWindowFlags_MenuBar;
 
-    if (ImGui::Begin("Trader Workspace", nullptr, appWindowFlags)) {
+    if (ImGui::Begin(tr(m_appSettings.language, TextId::WorkspaceTitle), nullptr, appWindowFlags)) {
         buildMenuBar();
         buildToolbar();
         ImGui::Separator();
@@ -116,23 +122,23 @@ void Window::buildMenuBar()
 {
     if (!ImGui::BeginMenuBar()) return;
 
-    if (ImGui::BeginMenu("File")) {
-        ImGui::MenuItem("New Entry", nullptr, false, false);
-        ImGui::MenuItem("Open...",   nullptr, false, false);
+    if (ImGui::BeginMenu(tr(m_appSettings.language, TextId::MenuFile))) {
+        ImGui::MenuItem(tr(m_appSettings.language, TextId::MenuNewEntry), nullptr, false, false);
+        ImGui::MenuItem(tr(m_appSettings.language, TextId::MenuOpen),   nullptr, false, false);
         ImGui::Separator();
-        if (ImGui::MenuItem("Exit")) {
+        if (ImGui::MenuItem(tr(m_appSettings.language, TextId::MenuExit))) {
             glfwSetWindowShouldClose(m_window, GLFW_TRUE);
         }
         ImGui::EndMenu();
     }
 
-    if (ImGui::BeginMenu("View")) {
-        ImGui::MenuItem("Background", nullptr, false, false);
+    if (ImGui::BeginMenu(tr(m_appSettings.language, TextId::MenuView))) {
+        ImGui::MenuItem(tr(m_appSettings.language, TextId::MenuBackground), nullptr, false, false);
         ImGui::EndMenu();
     }
 
-    if (ImGui::BeginMenu("Edit")) {
-        if (ImGui::MenuItem("Options")) {
+    if (ImGui::BeginMenu(tr(m_appSettings.language, TextId::MenuEdit))) {
+        if (ImGui::MenuItem(tr(m_appSettings.language, TextId::MenuOptions))) {
             m_optionsWindow->open();
         }
         ImGui::EndMenu();
@@ -148,7 +154,7 @@ void Window::buildToolbar()
     {
         ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(10.0f, 8.0f));
         ImGui::SetNextItemWidth(220.0f);
-        ImGui::ColorEdit4("Background", m_appSettings.backgroundColor.data(), ImGuiColorEditFlags_NoInputs);
+        ImGui::ColorEdit4(tr(m_appSettings.language, TextId::ToolbarBackground), m_appSettings.backgroundColor.data(), ImGuiColorEditFlags_NoInputs);
         ImGui::PopStyleVar();
     }
     ImGui::EndChild();
@@ -176,20 +182,20 @@ void Window::buildLeftPanel()
 {
     ImGui::BeginChild("LeftPanel", ImVec2(0.0f, 0.0f), true);
 
-    ImGui::TextUnformatted("Navigation");
+    ImGui::TextUnformatted(tr(m_appSettings.language, TextId::Navigation));
     ImGui::Separator();
-    ImGui::BulletText("Dashboard");
-    ImGui::BulletText("Transactions");
-    ImGui::BulletText("Reports");
-    ImGui::BulletText("Settings");
+    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Dashboard));
+    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Transactions));
+    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Reports));
+    ImGui::BulletText("%s", tr(m_appSettings.language, TextId::Settings));
 
     ImGui::Spacing();
     ImGui::Separator();
-    ImGui::TextUnformatted("Summary");
+    ImGui::TextUnformatted(tr(m_appSettings.language, TextId::Summary));
 
     const auto& transactions = m_tradingDiary->getTransactions();
     const auto total = static_cast<int>(transactions.size());
-    ImGui::Text("Total: %d", total);
+    ImGui::Text("%s %d", tr(m_appSettings.language, TextId::Total), total);
 
     int buyCount  = 0;
     int sellCount = 0;
@@ -197,8 +203,8 @@ void Window::buildLeftPanel()
         if (tx.transactionType == "BUY") ++buyCount;
         else                             ++sellCount;
     }
-    ImGui::Text("BUY:  %d", buyCount);
-    ImGui::Text("SELL: %d", sellCount);
+    ImGui::Text("%s %d", tr(m_appSettings.language, TextId::BuyCount), buyCount);
+    ImGui::Text("%s %d", tr(m_appSettings.language, TextId::SellCount), sellCount);
 
     ImGui::EndChild();
 }

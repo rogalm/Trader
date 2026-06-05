@@ -2,6 +2,7 @@
 
 #include "trader/storage/IStorageBackend.h"
 #include "trader/storage/ITransactionRepository.h"
+#include "trader/storage/MemoryAppSettingsRepository.h"
 
 #include <memory>
 
@@ -26,9 +27,11 @@ public:
     explicit RemoteStorageBackend(std::unique_ptr<ITransactionRepository> txRepo);
 
     ITransactionRepository& transactions() override;
+    IAppSettingsRepository& appSettings() override;
 
 private:
     std::unique_ptr<ITransactionRepository> m_txRepo;
+    MemoryAppSettingsRepository             m_settingsRepo;
 };
 
 } // namespace trader::storage
