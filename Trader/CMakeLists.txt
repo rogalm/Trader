@@ -24,6 +24,7 @@ add_executable(${TRADER_TARGET}
         src/main.cpp
         src/ui/Window.cpp
         src/ui/TradingDiary.cpp
+        src/ui/OptionsWindow.cpp
 )
 
 # ImGui-Core kommt aus Conan.

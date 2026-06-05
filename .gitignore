@@ -1,3 +1,10 @@
 /build/
 /CMakeUserPresets.json
 /log/
+/.idea/.gitignore
+/.idea/editor.xml
+/.idea/misc.xml
+/.idea/modules.xml
+/data/trader.db
+/.idea/Trader.iml
+/.idea/vcs.xml

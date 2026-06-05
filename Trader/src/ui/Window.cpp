@@ -14,7 +14,8 @@ namespace trader::ui {
 
 Window::Window(int width, int height, const char* title,
                trader::storage::IStorageBackend& backend)
-    : m_backend(backend), m_tradingDiary(std::make_unique<TradingDiary>(backend))
+    : m_backend(backend), m_tradingDiary(std::make_unique<TradingDiary>(backend)),
+      m_optionsWindow(std::make_unique<OptionsWindow>(m_appSettings))
 {
     if (!glfwInit()) {
         throw std::runtime_error("Failed to initialize GLFW");
@@ -74,7 +75,8 @@ void Window::run()
         int display_h = 0;
         glfwGetFramebufferSize(m_window, &display_w, &display_h);
         glViewport(0, 0, display_w, display_h);
-        glClearColor(m_clearColor[0], m_clearColor[1], m_clearColor[2], m_clearColor[3]);
+        glClearColor(m_appSettings.backgroundColor[0], m_appSettings.backgroundColor[1],
+                     m_appSettings.backgroundColor[2], m_appSettings.backgroundColor[3]);
         glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 
@@ -105,6 +107,9 @@ void Window::buildUi()
         buildMainLayout();
     }
     ImGui::End();
+
+    // Render the options window if it's open
+    m_optionsWindow->buildWindow();
 }
 
 void Window::buildMenuBar()
@@ -126,6 +131,13 @@ void Window::buildMenuBar()
         ImGui::EndMenu();
     }
 
+    if (ImGui::BeginMenu("Edit")) {
+        if (ImGui::MenuItem("Options")) {
+            m_optionsWindow->open();
+        }
+        ImGui::EndMenu();
+    }
+
     ImGui::EndMenuBar();
 }
 
@@ -136,7 +148,7 @@ void Window::buildToolbar()
     {
         ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(10.0f, 8.0f));
         ImGui::SetNextItemWidth(220.0f);
-        ImGui::ColorEdit3("Background", m_clearColor, ImGuiColorEditFlags_NoInputs);
+        ImGui::ColorEdit4("Background", m_appSettings.backgroundColor.data(), ImGuiColorEditFlags_NoInputs);
         ImGui::PopStyleVar();
     }
     ImGui::EndChild();
