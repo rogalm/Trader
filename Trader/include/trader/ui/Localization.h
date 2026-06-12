@@ -57,6 +57,8 @@ enum class TextId {
     Type,
     Currency,
     AddTransaction,
+    Edit,
+    Cancel,
     Clear,
 
     // Trading Diary - Table
@@ -130,6 +132,8 @@ inline const char* tr(Language language, TextId id)
         case TextId::Type:                return "Type";
         case TextId::Currency:            return "CCY";
         case TextId::AddTransaction:      return "Add Transaction";
+        case TextId::Edit:                return "Edit Transaction";
+        case TextId::Cancel:              return "Cancel";
         case TextId::Clear:               return "Clear";
         case TextId::TransactionsCount:   return "Transactions";
         case TextId::TableDate:           return "Date";
@@ -190,6 +194,8 @@ inline const char* tr(Language language, TextId id)
         case TextId::Type:                return "Typ";
         case TextId::Currency:            return "WÄH";
         case TextId::AddTransaction:      return "Transaktion hinzufügen";
+        case TextId::Edit:                return "Transaktion bearbeiten";
+        case TextId::Cancel:              return "Abbrechen";
         case TextId::Clear:               return "Löschen";
         case TextId::TransactionsCount:   return "Transaktionen";
         case TextId::TableDate:           return "Datum";

@@ -4,6 +4,7 @@
 #include "trader/ui/AppSettings.h"
 
 #include <array>
+#include <optional>
 #include <vector>
 
 namespace trader::storage { class IStorageBackend; }
@@ -25,17 +26,22 @@ public:
 
     void buildPanel();
     void refreshTransactions();
-    const std::vector<trader::storage::Transaction>& getTransactions() const;
+    [[nodiscard]] const std::vector<trader::storage::Transaction>& getTransactions() const;
 
 private:
     void buildStocksTab();
-    void buildOptionsTab();
+    void buildOptionsTab() const;
     void buildInputForm();
     void buildTransactionTable();
+    void resetForm();
+    void loadTransactionIntoForm(const trader::storage::Transaction& transaction);
+    [[nodiscard]] trader::storage::Transaction buildTransactionFromForm() const;
+    [[nodiscard]] bool isEditingTransaction() const;
 
     trader::storage::IStorageBackend&         m_backend;
     AppSettings&                              m_appSettings;
     std::vector<trader::storage::Transaction> m_transactions;
+    std::optional<trader::storage::Transaction> m_editingTransaction;
 
     std::array<char, 16> m_dateInput{"2026-06-04"};
     std::array<char, 16> m_symbolInput{""};
