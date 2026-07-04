@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trader.local/schemas/trading-diary-form.schema.json",
+  "title": "Trading Diary Form Definition",
+  "description": "Declarative form definition for Trading Diary tabs and entities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "formId",
+    "entity",
+    "fields"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "formId": {
+      "type": "string",
+      "pattern": "^[a-z0-9_\\-]+$"
+    },
+    "entity": {
+      "type": "string",
+      "pattern": "^[a-z0-9_\\-]+$"
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/field"
+      }
+    }
+  },
+  "$defs": {
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "type",
+        "editor",
+        "required",
+        "editable",
+        "storage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "help": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "string",
+            "int",
+            "decimal",
+            "bool",
+            "date",
+            "datetime",
+            "enum",
+            "multienum"
+          ]
+        },
+        "editor": {
+          "enum": [
+            "text",
+            "number",
+            "select",
+            "radio",
+            "checkbox",
+            "checkbox_group",
+            "date_picker",
+            "datetime_picker",
+            "textarea"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "default": {
+          "$ref": "#/$defs/defaultValue"
+        },
+        "editable": {
+          "enum": [
+            "always",
+            "on_create",
+            "on_edit",
+            "never"
+          ]
+        },
+        "options": {
+          "$ref": "#/$defs/options"
+        },
+        "validation": {
+          "$ref": "#/$defs/validation"
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "enum",
+                  "multienum"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "date"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "editor": {
+                "enum": [
+                  "date_picker",
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "datetime"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "editor": {
+                "enum": [
+                  "datetime_picker",
+                  "text"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "defaultValue": {
+      "description": "Either a literal value or a named expression such as today() / now().",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "static",
+            "dynamic"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "label"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "provider": {
+          "type": "string"
+        },
+        "valueKey": {
+          "type": "string"
+        },
+        "labelKey": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "static"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "values"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "dynamic"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "provider",
+              "valueKey",
+              "labelKey"
+            ]
+          }
+        }
+      ]
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "custom": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "column",
+        "nullable"
+      ],
+      "properties": {
+        "column": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "nullable": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
+

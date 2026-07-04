@@ -8,3 +8,5 @@
 /data/trader.db
 /.idea/Trader.iml
 /.idea/vcs.xml
+/Debug/
+/Release/

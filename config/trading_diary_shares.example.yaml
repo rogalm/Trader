@@ -1,0 +1,154 @@
+version: 1
+formId: trading_diary_shares
+entity: share_transaction
+
+layout:
+  columns: 3
+  order:
+    - trade_date
+    - symbol
+    - side
+    - quantity
+    - price
+    - currency
+    - fee
+    - broker
+    - note
+
+fields:
+  - id: trade_date
+    label: td.field.trade_date
+    help: td.help.trade_date
+    type: date
+    editor: date_picker
+    required: true
+    default: today()
+    editable: always
+    validation:
+      pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    storage:
+      column: trade_date
+      nullable: false
+
+  - id: symbol
+    label: td.field.symbol
+    help: td.help.symbol
+    type: string
+    editor: text
+    required: true
+    default: ""
+    editable: always
+    validation:
+      minLength: 1
+      maxLength: 15
+      pattern: "^[A-Z0-9._-]{1,15}$"
+    storage:
+      column: symbol
+      nullable: false
+
+  - id: side
+    label: td.field.side
+    type: enum
+    editor: select
+    required: true
+    default: BUY
+    editable: always
+    options:
+      source: static
+      values:
+        - value: BUY
+          label: td.value.buy
+        - value: SELL
+          label: td.value.sell
+    storage:
+      column: transaction_type
+      nullable: false
+
+  - id: quantity
+    label: td.field.quantity
+    type: decimal
+    editor: number
+    required: true
+    default: 0
+    editable: always
+    validation:
+      min: 0.0001
+      step: 0.0001
+      precision: 4
+    storage:
+      column: quantity
+      nullable: false
+
+  - id: price
+    label: td.field.price
+    type: decimal
+    editor: number
+    required: true
+    default: 0
+    editable: always
+    validation:
+      min: 0
+      step: 0.0001
+      precision: 4
+    storage:
+      column: price
+      nullable: false
+
+  - id: currency
+    label: td.field.currency
+    type: enum
+    editor: select
+    required: true
+    default: USD
+    editable: always
+    options:
+      source: static
+      values: [USD, EUR, CHF, GBP]
+    storage:
+      column: currency
+      nullable: false
+
+  - id: fee
+    label: td.field.fee
+    type: decimal
+    editor: number
+    required: false
+    default: 0
+    editable: always
+    validation:
+      min: 0
+      step: 0.01
+      precision: 2
+    storage:
+      column: fee
+      nullable: true
+
+  - id: broker
+    label: td.field.broker
+    type: enum
+    editor: select
+    required: false
+    default: null
+    editable: always
+    options:
+      source: dynamic
+      provider: brokers
+      valueKey: id
+      labelKey: name
+    storage:
+      column: broker_id
+      nullable: true
+
+  - id: note
+    label: td.field.note
+    type: string
+    editor: textarea
+    required: false
+    default: ""
+    editable: always
+    validation:
+      maxLength: 500
+    storage:
+      column: note
+      nullable: true
+
