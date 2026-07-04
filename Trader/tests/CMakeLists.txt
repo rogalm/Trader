@@ -8,16 +8,20 @@ add_executable(${TRADER_TEST_TARGET}
         src/StorageMigrationTests.cpp
         src/StorageBackendTests.cpp
         src/TransactionRepositoryTests.cpp
+        src/FormDefinitionLoaderTests.cpp
 )
 
 target_link_libraries(${TRADER_TEST_TARGET} PRIVATE
         ${TRADER_CORE_TARGET}
         Catch2::Catch2WithMain
+        yaml-cpp::yaml-cpp
+        nlohmann_json::nlohmann_json
 )
 
 # Make the real migrations directory available to the tests.
 target_compile_definitions(${TRADER_TEST_TARGET} PRIVATE
         TRADER_MIGRATIONS_DIR="${PROJECT_SOURCE_DIR}/db/migrations"
+        PROJECT_SOURCE_DIR="${PROJECT_SOURCE_DIR}"
 )
 
 include(Catch)

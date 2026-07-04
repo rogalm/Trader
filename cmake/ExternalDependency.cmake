@@ -3,6 +3,8 @@ find_package(glfw3 REQUIRED CONFIG)
 find_package(OpenGL REQUIRED)
 find_package(spdlog REQUIRED CONFIG)
 find_package(SQLite3 REQUIRED)
+find_package(yaml-cpp REQUIRED CONFIG)
+find_package(nlohmann_json REQUIRED CONFIG)
 
 # Resolve backend sources from the local repository copy.
 set(IMGUI_BINDINGS_DIR "${PROJECT_SOURCE_DIR}/external/imgui/backends")

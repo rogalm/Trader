@@ -11,6 +11,7 @@ add_library(${TRADER_CORE_TARGET}
         src/storage/RemoteStorageBackend.cpp
         src/storage/AppSettingsRepository.cpp
         src/storage/MemoryAppSettingsRepository.cpp
+        src/ui/FormDefinitionLoader.cpp
 )
 
 target_include_directories(${TRADER_CORE_TARGET} PUBLIC
@@ -20,6 +21,8 @@ target_include_directories(${TRADER_CORE_TARGET} PUBLIC
 target_link_libraries(${TRADER_CORE_TARGET} PUBLIC
         spdlog::spdlog
         SQLite::SQLite3
+        yaml-cpp::yaml-cpp
+        nlohmann_json::nlohmann_json
 )
 
 add_executable(${TRADER_TARGET}
